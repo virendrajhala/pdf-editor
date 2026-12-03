@@ -1,0 +1,23 @@
+{
+  "name": "local-pdf-editor",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local-only PDF editor (127.0.0.1)",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "@fontsource/carlito": "^5.0.8",
+    "@fontsource/inter": "^5.0.20",
+    "@fontsource/lato": "^5.0.21",
+    "@fontsource/montserrat": "^5.0.19",
+    "@fontsource/noto-sans": "^5.0.22",
+    "@fontsource/noto-serif": "^5.0.19",
+    "@fontsource/open-sans": "^5.0.30",
+    "@fontsource/poppins": "^5.0.15",
+    "@fontsource/roboto": "^5.0.14",
+    "@fontsource/source-sans-3": "^5.0.19",
+    "pdf-lib": "1.17.1",
+    "pdfjs-dist": "3.11.174"
+  }
+}

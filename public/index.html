@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PDF Editor</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body data-tool="select">
+<header>
+  <div class="brand">PDF Editor <small>local</small></div>
+  <div class="group">
+    <button id="openBtn" title="Open PDF (Ctrl+O)">Open</button>
+    <button id="mergeBtn" title="Append pages from another PDF">Add PDF</button>
+  </div>
+  <div class="group tools">
+    <button data-tool="select" title="Select / move (V)">Select</button>
+    <button data-tool="edittext" title="Click existing text to edit it (E)">Edit text</button>
+    <button data-tool="text" title="Add text (T)">Text</button>
+    <button data-tool="ink" title="Draw / sign (D)">Draw</button>
+    <button data-tool="highlight" title="Highlight (H)">Highlight</button>
+    <button data-tool="whiteout" title="White-out / erase (W)">White-out</button>
+    <button data-tool="rect" title="Rectangle (R)">Rect</button>
+    <button id="imageBtn" title="Insert image">Image</button>
+  </div>
+  <div class="group props">
+    <label title="Text / stroke / highlight colour">Color <input type="color" id="pColor" value="#000000"></label>
+    <label title="White-out fill colour">Fill <input type="color" id="pFill" value="#ffffff"></label>
+    <select id="pFont" title="Font">
+      <option value="helv">Sans</option><option value="times">Serif</option><option value="courier">Mono</option>
+    </select>
+    <input type="number" id="pSize" min="4" max="200" step="1" value="14" title="Font size">
+    <button id="pBold" title="Bold"><b>B</b></button>
+    <label title="Line width">W <input type="number" id="pStroke" min="0.5" max="40" step="0.5" value="2"></label>
+    <button id="delBtn" title="Delete selected (Del)">Delete</button>
+  </div>
+  <div class="group">
+    <button id="undoBtn" title="Undo (Ctrl+Z)">Undo</button>
+    <button id="redoBtn" title="Redo (Ctrl+Y)">Redo</button>
+  </div>
+  <div class="group">
+    <button id="zoomOut">−</button><span id="zoomLbl">125%</span><button id="zoomIn">+</button>
+    <button id="fitBtn" title="Fit width">Fit</button>
+  </div>
+  <div class="group right">
+    <label class="protect" title="Lock applied when saving">Protection
+      <select id="protectSel">
+        <option value="original" disabled>Same lock as original</option>
+        <option value="none" selected>No lock</option>
+        <option value="password">My password…</option>
+      </select>
+    </label>
+    <button id="saveBtn" class="primary" title="Save (Ctrl+S)">Save</button>
+    <button id="saveAsBtn" title="Save as (Ctrl+Shift+S)">Save as</button>
+    <button id="downloadBtn" title="Download a copy">Download</button>
+  </div>
+  <input type="file" id="fileIn" accept="application/pdf,.pdf" hidden>
+  <input type="file" id="mergeIn" accept="application/pdf,.pdf" hidden multiple>
+  <input type="file" id="imgIn" accept="image/*" hidden>
+</header>
+<div class="body">
+  <aside id="thumbs"></aside>
+  <main id="scroll">
+    <div id="viewer"></div>
+    <div id="empty">
+      <div class="drop">
+        <p><strong>Drop a PDF here</strong> or</p>
+        <button id="emptyOpen" class="primary">Open PDF</button>
+        <p class="muted">Everything stays on this computer. Nothing is uploaded.</p>
+      </div>
+    </div>
+  </main>
+</div>
+<footer id="status">No file</footer>
+<dialog id="pwDlg">
+  <form method="dialog">
+    <h3>Lock with my password</h3>
+    <label>Password to open <small>(optional)</small><input type="password" id="userPw" autocomplete="new-password"></label>
+    <label>Password to edit <small>(blocks changes without it)</small><input type="password" id="ownerPw" autocomplete="new-password"></label>
+    <label class="row"><input type="checkbox" id="blockCopy"> Also block copying text</label>
+    <p class="muted">AES-256. Keep these passwords safe — they can't be recovered.</p>
+    <div class="actions"><button value="cancel">Cancel</button><button value="ok" class="primary" id="pwOk">Use these passwords</button></div>
+  </form>
+</dialog>
+<div id="toast"></div>
+<script src="/vendor/pdf.min.js"></script>
+<script src="/vendor/pdf-lib.min.js"></script>
+<script src="/textedit.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
